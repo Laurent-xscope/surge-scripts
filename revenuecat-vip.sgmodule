@@ -1,0 +1,9 @@
+#!name=RevenueCat VIP (All-in-One)
+#!desc=Unlock premium for RevenueCat apps (bachiep forge, local JS). Covers api.revenuecat.com + api.rc-backup.com.
+
+[Script]
+RevenueCatVip = type=http-response, pattern=^https://api.(revenuecat|rc-backup).com/.+/(receipts$|subscribers/[^/]+$), script-path=/Users/blessed/Library/Application Support/Surge/Profiles/revenuecat-vip.js, requires-body=true, max-size=-1, timeout=60
+RevenueCatDeleteHeader = type=http-request, pattern=^https://api.(revenuecat|rc-backup).com/.+/(receipts|subscribers), script-path=/Users/blessed/Library/Application Support/Surge/Profiles/rc-delete-header.js, timeout=60
+
+[MITM]
+hostname = %APPEND% api.revenuecat.com, api.rc-backup.com
